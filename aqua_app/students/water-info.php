@@ -202,7 +202,7 @@ function sensorStatus($value): string {
     <div class="row g-4 mb-4">
       <?php foreach ($items as $it):
         $v = $it['value'];
-        $imgPath = 'sensorIMG/' . $it['image'];
+        $imgPath = 'SensorIMG/' . $it['image'];
       ?>
         <div class="col-md-6">
           <div class="card h-100">
