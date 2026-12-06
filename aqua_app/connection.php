@@ -4,10 +4,22 @@
 
 declare(strict_types=1);
 
-$DB_HOST = getenv('DB_HOST') ?: 'localhost';
-$DB_NAME = getenv('DB_NAME') ?: 'aqualarion_app';
-$DB_USER = getenv('DB_USER') ?: 'root';
-$DB_PASS = getenv('DB_PASS') ?: '';
+// Load .env file if it exists (for Forge deployment)
+$envFile = __DIR__ . '/../.env';
+if (file_exists($envFile)) {
+  foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+    if (str_starts_with(trim($line), '#')) continue;
+    if (strpos($line, '=') !== false) {
+      [$key, $val] = explode('=', $line, 2);
+      $_ENV[trim($key)] = trim($val);
+    }
+  }
+}
+
+$DB_HOST = $_ENV['DB_HOST'] ?? 'localhost';
+$DB_NAME = $_ENV['DB_NAME'] ?? 'aqualarion_app';
+$DB_USER = $_ENV['DB_USER'] ?? 'root';
+$DB_PASS = $_ENV['DB_PASS'] ?? '';
 
 $dsn = "mysql:host={$DB_HOST};dbname={$DB_NAME};charset=utf8mb4";
 
